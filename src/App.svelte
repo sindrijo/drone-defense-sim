@@ -14,15 +14,19 @@
   let results = $state.raw(null);
   let running = $state(false);
   let progress = $state(0);
+  let abortController = null;
 
   async function runSim() {
+    abortController = new AbortController();
     running = true;
     progress = 0;
     try {
-      results = await runSimulationAsync(params, (p) => { progress = p; });
+      const r = await runSimulationAsync(params, (p) => { progress = p; }, abortController.signal);
+      if (r !== null) results = r;
     } catch (e) {
       console.error('Simulation failed:', e);
     } finally {
+      abortController = null;
       running = false;
     }
   }
@@ -69,9 +73,9 @@
         <input type="range" min={100} max={200000} step={100} bind:value={params.numTrials} />
         <span class="trials-value">{params.numTrials}</span>
       </label>
-      <button class="run-btn" class:running onclick={runSim} disabled={running}
+      <button class="run-btn" class:running onclick={() => running ? abortController?.abort() : runSim()}
         style="--progress: {progress}">
-        ▶ Run
+        {running ? '■ Stop' : '▶ Run'}
       </button>
     </div>
   </div>
@@ -213,13 +217,13 @@
     white-space: nowrap;
   }
   .run-btn.running {
-    color: var(--text-dim);
-    border-color: rgba(74, 124, 74, 0.2);
-    cursor: wait;
+    color: var(--text-heading);
+    border-color: rgba(212, 164, 74, 0.4);
+    cursor: pointer;
     background:
-      linear-gradient(90deg, rgba(74, 164, 74, 0.45) 0%, rgba(74, 164, 74, 0.45) 100%)
+      linear-gradient(90deg, rgba(212, 164, 74, 0.45) 0%, rgba(212, 164, 74, 0.45) 100%)
       no-repeat left / calc(var(--progress) * 100%) 100%,
-      rgba(74, 124, 74, 0.2);
+      rgba(212, 164, 74, 0.15);
     transition: background-size 0.15s ease-out;
   }
 

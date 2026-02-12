@@ -339,7 +339,7 @@ function aggregateTrials(results, p, env) {
   };
 }
 
-export async function runSimulationAsync(params, onProgress) {
+export async function runSimulationAsync(params, onProgress, signal) {
   const p = { ...params };
   const env = computeEnvironment(p);
   const results = [];
@@ -355,6 +355,7 @@ export async function runSimulationAsync(params, onProgress) {
       if (now - lastYield > 16) {
         onProgress(trial / p.numTrials);
         await nextFrame();
+        if (signal?.aborted) return null;
         lastYield = performance.now();
       }
     }

@@ -43,7 +43,7 @@ export const DEFAULT_PARAMS = {
   ambientNoise: 0.3,
 
   // Simulation
-  numTrials: 500,
+  numTrials: 1000,
 };
 
 function avg(arr) {

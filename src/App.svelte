@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { DEFAULT_PARAMS, runSimulation } from './lib/simulation.js';
+  import { DEFAULT_PARAMS, runSimulationAsync, runArtificialDelayAsync } from './lib/simulation.js';
   import BattlefieldView from './components/BattlefieldView.svelte';
   import ResultsDashboard from './components/ResultsDashboard.svelte';
   import Histogram from './components/Histogram.svelte';
@@ -13,16 +13,16 @@
   let params = $state({ ...DEFAULT_PARAMS });
   let results = $state(null);
   let running = $state(false);
+  let progress = $state(0);
 
   let debug = $state({ artificialDelay: false });
 
-  function runSim() {
+  async function runSim() {
     running = true;
-    const delay = debug.artificialDelay ? 2000 : 50;
-    setTimeout(() => {
-      results = runSimulation(params);
-      running = false;
-    }, delay);
+    progress = 0;
+    const runner = debug.artificialDelay ? runArtificialDelayAsync : runSimulationAsync;
+    results = await runner(params, (p) => { progress = p; });
+    running = false;
   }
 
   onMount(() => {
@@ -64,10 +64,11 @@
     <div class="run-panel">
       <label class="trials-slider">
         <span class="trials-label">Trials</span>
-        <input type="range" min={100} max={2000} step={100} bind:value={params.numTrials} />
+        <input type="range" min={100} max={200000} step={100} bind:value={params.numTrials} />
         <span class="trials-value">{params.numTrials}</span>
       </label>
-      <button class="run-btn" class:running onclick={runSim} disabled={running}>
+      <button class="run-btn" class:running onclick={runSim} disabled={running}
+        style="--progress: {progress}">
         ▶ Run
       </button>
     </div>
@@ -218,13 +219,9 @@
     cursor: wait;
     background:
       linear-gradient(90deg, rgba(74, 164, 74, 0.45) 0%, rgba(74, 164, 74, 0.45) 100%)
-      no-repeat left / 0% 100%,
+      no-repeat left / calc(var(--progress) * 100%) 100%,
       rgba(74, 124, 74, 0.2);
-    animation: fill-progress 0.8s ease-in-out infinite alternate;
-  }
-  @keyframes fill-progress {
-    from { background-size: 0% 100%, 100% 100%; }
-    to { background-size: 100% 100%, 100% 100%; }
+    transition: background-size 0.15s ease-out;
   }
 
   .debug-panel {

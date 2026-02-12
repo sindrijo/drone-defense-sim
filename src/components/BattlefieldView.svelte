@@ -27,7 +27,7 @@
   </div>
   <svg width={svgWidth} {height} class="svg">
     <!-- Drone approach -->
-    <text x={svgWidth / 2} y="14" font-size="8" fill="#8a4a4a" font-family="var(--mono)" text-anchor="middle">← DRONE APPROACH →</text>
+    <text x={svgWidth / 2} y="14" font-size="10" fill="#8a4a4a" font-family="var(--mono)" text-anchor="middle">← DRONE APPROACH →</text>
 
     <!-- Defense lines -->
     {#each Array(params.numLines) as _, lineIdx}
@@ -36,7 +36,7 @@
       {@const lineStats = trial?.nodeLineStats?.[lineIdx]}
 
       <line x1={margin} y1={y} x2={svgWidth - margin} y2={y} stroke="rgba(74,124,74,0.2)" stroke-width="1" stroke-dasharray="4,4" />
-      <text x="8" y={y + 3} font-size="7" fill="#4a7c4a" font-family="var(--mono)">L{lineIdx + 1}</text>
+      <text x="8" y={y + 4} font-size="9" fill="#4a7c4a" font-family="var(--mono)">L{lineIdx + 1}</text>
 
       {#each Array(params.numNodes) as _, i}
         {@const x = margin + offset + i * spacing * scale}
@@ -49,7 +49,7 @@
       {/each}
 
       {#if lineStats}
-        <text x={svgWidth - margin + 6} y={y + 3} font-size="7" fill="#5a8a5a" font-family="var(--mono)">
+        <text x={svgWidth - margin + 6} y={y + 4} font-size="9" fill="#5a8a5a" font-family="var(--mono)">
           {lineStats.kills}K
         </text>
       {/if}
@@ -72,7 +72,7 @@
 
     <!-- Scale -->
     <line x1={margin} y1={height - 12} x2={margin + 100 * scale} y2={height - 12} stroke="#4a7c4a" stroke-width="1" />
-    <text x={margin} y={height - 16} font-size="7" fill="#4a7c4a" font-family="var(--mono)">100m</text>
+    <text x={margin} y={height - 16} font-size="9" fill="#4a7c4a" font-family="var(--mono)">100m</text>
   </svg>
 </div>
 

@@ -64,8 +64,8 @@
         <input type="range" min={100} max={2000} step={100} bind:value={params.numTrials} />
         <span class="trials-value">{params.numTrials}</span>
       </label>
-      <button class="run-btn" onclick={runSim} disabled={running}>
-        {running ? '⟳ Running...' : `▶ Run`}
+      <button class="run-btn" class:running onclick={runSim} disabled={running}>
+        ▶ Run
       </button>
     </div>
   </div>
@@ -186,6 +186,8 @@
   }
 
   .run-btn {
+    position: relative;
+    overflow: hidden;
     padding: 9px 18px;
     font-size: 14px;
     font-family: var(--mono);
@@ -199,11 +201,19 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .run-btn:disabled {
-    background: rgba(74, 124, 74, 0.2);
+  .run-btn.running {
     color: var(--text-dim);
     border-color: rgba(74, 124, 74, 0.2);
     cursor: wait;
+    background:
+      linear-gradient(90deg, rgba(74, 164, 74, 0.45) 0%, rgba(74, 164, 74, 0.45) 100%)
+      no-repeat left / 0% 100%,
+      rgba(74, 124, 74, 0.2);
+    animation: fill-progress 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes fill-progress {
+    from { background-size: 0% 100%, 100% 100%; }
+    to { background-size: 100% 100%, 100% 100%; }
   }
 
   .footer {

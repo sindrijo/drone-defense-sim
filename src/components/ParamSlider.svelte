@@ -10,8 +10,8 @@
   });
 </script>
 
-<label class="slider" title={description || undefined}>
-  <span class="label-text">{label}</span>
+<label class="slider">
+  <span class="label-text" title={description || undefined}>{label}</span>
   <input type="range" {min} {max} {step} bind:value={value} />
   <span class="value">
     {displayValue}

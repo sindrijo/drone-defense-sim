@@ -1,7 +1,8 @@
 <script>
   let { params, trialData = null } = $props();
 
-  const svgWidth = 700;
+  let containerWidth = $state(700);
+  let svgWidth = $derived(containerWidth);
   const lineH = 28;
   const topPad = 30;
   const botPad = 30;
@@ -20,7 +21,7 @@
   }
 </script>
 
-<div class="battlefield">
+<div class="battlefield" bind:clientWidth={containerWidth}>
   <div class="title">
     Defense in Depth — {params.numLines} line{params.numLines > 1 ? 's' : ''} × {params.numNodes} nodes
   </div>

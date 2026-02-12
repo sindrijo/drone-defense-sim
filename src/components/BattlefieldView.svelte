@@ -42,6 +42,7 @@
         {@const x = margin + offset + i * spacing * scale}
         {#if x <= svgWidth - margin}
           {@const killed = trial && lineIdx < trial.nodeLineStats.length && i >= trial.nodeLineStats[lineIdx].alive}
+          <circle cx={x} cy={y} r={params.nodeDetectionRange * scale} fill="none" stroke="rgba(212,164,74,0.25)" stroke-width="0.5" stroke-dasharray="3,3" />
           <circle cx={x} cy={y} r={params.nodeEffectiveRange * scale} fill="rgba(74,124,74,0.04)" stroke="rgba(74,124,74,0.12)" stroke-width="0.5" />
           <rect x={x - 2.5} y={y - 2.5} width="5" height="5" fill={killed ? '#6a3a3a' : '#4a7c4a'} rx="1" stroke={killed ? '#8a4a4a' : '#3a5c3a'} stroke-width="0.7" />
         {/if}

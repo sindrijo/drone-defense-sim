@@ -25,12 +25,12 @@
 <div class="panel">
   {#if activeTab === 'defense'}
     <ParamSlider label="Nodes per Line" bind:value={params.numNodes} min={4} max={32} step={1} />
-    <ParamSlider label="Defense Lines" bind:value={params.numLines} min={1} max={5} step={1} description="Lines staggered for overlapping coverage" />
     <ParamSlider label="Line Spacing" bind:value={params.lineSpacing} min={50} max={500} step={25} unit="m" description="Distance between defense lines" />
     <ParamSlider label="Line Length" bind:value={params.lineLength} min={500} max={5000} step={100} unit="m" />
     <ParamSlider label="Effective Range" bind:value={params.nodeEffectiveRange} min={50} max={250} step={10} unit="m" />
     <ParamSlider label="Detection Range" bind:value={params.nodeDetectionRange} min={100} max={600} step={25} unit="m" />
     <ParamSlider label="Node Cost" bind:value={params.nodeCostUSD} min={1000} max={10000} step={250} unit="$" />
+    <ParamSlider label="Defense Lines" bind:value={params.numLines} min={1} max={5} step={1} description="Lines staggered for overlapping coverage" />
   {:else if activeTab === 'weapon'}
     <ParamSlider label="Rounds per Burst" bind:value={params.roundsPerBurst} min={3} max={25} step={1} />
     <ParamSlider label="P(Hit) per Round" bind:value={params.singleRoundPHit} min={0.05} max={0.40} step={0.01} />

@@ -50,8 +50,6 @@
     </div>
   </div>
 
-  <BattlefieldView {params} trialData={results} />
-
   <ResultsDashboard summary={results?.summary} {params} />
 
   <!-- Charts row -->
@@ -70,6 +68,8 @@
   <PerLineBreakdown lineAvgs={results?.lineAvgs} numNodes={params.numNodes} />
 
   <ParamPanel bind:params summary={results?.summary} />
+
+  <BattlefieldView {params} trialData={results} />
 
   <EngagementAnalysis summary={results?.summary} {params} waveAvgs={results?.waveAvgs} />
 

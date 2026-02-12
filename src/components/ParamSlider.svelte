@@ -24,7 +24,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 0;
   }
   .label-text {
     flex: 0 0 160px;

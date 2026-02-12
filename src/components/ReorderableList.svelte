@@ -49,7 +49,7 @@
   }
 </script>
 
-<div class="reorderable-list">
+<div class="reorderable-list" class:drag-active={dragIdx != null}>
   {#each orderedItems as item, idx (item.key)}
     <div
       class="reorderable-row"
@@ -103,6 +103,9 @@
   }
   .reorderable-row.dragging .grab-handle {
     cursor: grabbing;
+  }
+  .drag-active .reorderable-row:not(.dragging) .grab-handle {
+    opacity: 0;
   }
   .row-content {
     flex: 1 1 auto;

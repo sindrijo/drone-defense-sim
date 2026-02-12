@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { DEFAULT_PARAMS, runSimulationAsync, runArtificialDelayAsync } from './lib/simulation.js';
+  import { DEFAULT_PARAMS, runSimulationAsync } from './lib/simulation.js';
   import BattlefieldView from './components/BattlefieldView.svelte';
   import ResultsDashboard from './components/ResultsDashboard.svelte';
   import Histogram from './components/Histogram.svelte';
@@ -15,13 +15,10 @@
   let running = $state(false);
   let progress = $state(0);
 
-  let debug = $state({ artificialDelay: false });
-
   async function runSim() {
     running = true;
     progress = 0;
-    const runner = debug.artificialDelay ? runArtificialDelayAsync : runSimulationAsync;
-    results = await runner(params, (p) => { progress = p; });
+    results = await runSimulationAsync(params, (p) => { progress = p; });
     running = false;
   }
 
@@ -80,10 +77,7 @@
 
   <details class="debug-panel">
     <summary class="debug-title">Debug</summary>
-    <label class="debug-option">
-      <input type="checkbox" bind:checked={debug.artificialDelay} />
-      Artificial delay (2s before simulation runs)
-    </label>
+    <span class="debug-placeholder">No debug options active</span>
   </details>
 
   <div class="footer">
@@ -241,15 +235,11 @@
     font-size: 11px;
     color: #8a6a6a;
   }
-  .debug-option {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .debug-placeholder {
+    display: block;
     margin-top: 8px;
-    cursor: pointer;
-  }
-  .debug-option input[type='checkbox'] {
-    accent-color: #7a4a4a;
+    font-style: italic;
+    color: #6a5a5a;
   }
 
   .footer {

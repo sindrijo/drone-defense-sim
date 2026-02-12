@@ -364,28 +364,3 @@ export async function runSimulationAsync(params, onProgress) {
   return aggregateTrials(results, p, env);
 }
 
-export async function runArtificialDelayAsync(params, onProgress) {
-  onProgress(0);
-  let progress = 0;
-  while (progress < 0.9) {
-    const step = 0.05 + Math.random() * 0.15;
-    progress = Math.min(0.9, progress + step);
-    onProgress(progress);
-    await new Promise((r) => setTimeout(r, 100 + Math.random() * 300));
-  }
-  const result = runSimulation(params);
-  onProgress(1);
-  return result;
-}
-
-export function runSimulation(params) {
-  const p = { ...params };
-  const env = computeEnvironment(p);
-  const results = [];
-
-  for (let trial = 0; trial < p.numTrials; trial++) {
-    results.push(runSingleTrial(p, env));
-  }
-
-  return aggregateTrials(results, p, env);
-}

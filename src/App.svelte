@@ -8,6 +8,7 @@
   import PerLineBreakdown from './components/PerLineBreakdown.svelte';
   import ParamPanel from './components/ParamPanel.svelte';
   import EngagementAnalysis from './components/EngagementAnalysis.svelte';
+  import ParamSlider from './components/ParamSlider.svelte';
 
   let params = $state({ ...DEFAULT_PARAMS });
   let results = $state(null);
@@ -25,6 +26,13 @@
     runSim();
   });
 </script>
+
+<div class="run-panel">
+  <ParamSlider label="Trials" bind:value={params.numTrials} min={100} max={2000} step={100} />
+  <button class="run-btn" onclick={runSim} disabled={running}>
+    {running ? '⟳ Running...' : `▶ Run`}
+  </button>
+</div>
 
 <div class="app">
   <!-- Header -->
@@ -58,10 +66,6 @@
   <PerLineBreakdown lineAvgs={results?.lineAvgs} numNodes={params.numNodes} />
 
   <ParamPanel bind:params summary={results?.summary} />
-
-  <button class="run-btn" onclick={runSim} disabled={running}>
-    {running ? '⟳ Running...' : `▶ Run ${params.numTrials} Trials`}
-  </button>
 
   <EngagementAnalysis summary={results?.summary} {params} waveAvgs={results?.waveAvgs} />
 
@@ -132,9 +136,37 @@
     margin-top: 10px;
   }
 
+  .run-panel {
+    position: fixed;
+    left: calc(50% + 470px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 160px;
+    padding: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (max-width: 1200px) {
+    .run-panel {
+      left: auto;
+      top: auto;
+      right: 16px;
+      bottom: 16px;
+      transform: none;
+      width: auto;
+      flex-direction: row;
+      align-items: end;
+    }
+  }
+
   .run-btn {
-    width: 100%;
-    padding: 11px 0;
+    padding: 9px 18px;
     font-size: 12px;
     font-family: var(--mono);
     font-weight: 700;
@@ -145,6 +177,7 @@
     border: 1px solid rgba(74, 164, 74, 0.4);
     border-radius: 6px;
     cursor: pointer;
+    white-space: nowrap;
   }
   .run-btn:disabled {
     background: rgba(74, 124, 74, 0.2);

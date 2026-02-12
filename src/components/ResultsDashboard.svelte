@@ -64,8 +64,8 @@
 
 <style>
   .grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 7px;
     margin-bottom: 16px;
   }

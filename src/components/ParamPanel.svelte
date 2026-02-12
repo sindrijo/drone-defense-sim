@@ -58,7 +58,6 @@
     <ParamSlider label="Wind Direction" bind:value={params.windDirection} min={0} max={360} step={15} unit="°" description="0°=headwind (into drones), 90°=crosswind, 180°=tailwind" />
     <ParamSlider label="Visibility" bind:value={params.visibility} min={0.2} max={1.0} step={0.05} />
     <ParamSlider label="Ambient Noise" bind:value={params.ambientNoise} min={0.0} max={0.9} step={0.05} />
-    <ParamSlider label="Simulation Trials" bind:value={params.numTrials} min={100} max={2000} step={100} />
     {#if summary}
       <div class="wind-note">
         Effective drone speed after wind: <strong>{summary.effectiveDroneSpeed.toFixed(1)} m/s</strong>

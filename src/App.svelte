@@ -14,12 +14,15 @@
   let results = $state(null);
   let running = $state(false);
 
+  let debug = $state({ artificialDelay: false });
+
   function runSim() {
     running = true;
+    const delay = debug.artificialDelay ? 2000 : 50;
     setTimeout(() => {
       results = runSimulation(params);
       running = false;
-    }, 50);
+    }, delay);
   }
 
   onMount(() => {
@@ -73,6 +76,14 @@
   <BattlefieldView {params} trialData={results} />
 
   <EngagementAnalysis summary={results?.summary} {params} waveAvgs={results?.waveAvgs} />
+
+  <details class="debug-panel">
+    <summary class="debug-title">Debug</summary>
+    <label class="debug-option">
+      <input type="checkbox" bind:checked={debug.artificialDelay} />
+      Artificial delay (2s before simulation runs)
+    </label>
+  </details>
 
   <div class="footer">
     v2 · Multi-line defense · Node attrition · Wind direction model · Wave degradation · Parameters notional
@@ -214,6 +225,34 @@
   @keyframes fill-progress {
     from { background-size: 0% 100%, 100% 100%; }
     to { background-size: 100% 100%, 100% 100%; }
+  }
+
+  .debug-panel {
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: rgba(30, 20, 20, 0.5);
+    border: 1px solid rgba(120, 80, 80, 0.3);
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: #9a7a7a;
+  }
+  .debug-title {
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    color: #8a6a6a;
+  }
+  .debug-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+  }
+  .debug-option input[type='checkbox'] {
+    accent-color: #7a4a4a;
   }
 
   .footer {

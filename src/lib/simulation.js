@@ -312,7 +312,7 @@ function aggregateTrials(results, p, env) {
   }
 
   return {
-    trials: results,
+    sampleTrial: results[0],
     summary: {
       avgKillRate: avg(killRates),
       medianKillRate: pct(killRates, 0.5),

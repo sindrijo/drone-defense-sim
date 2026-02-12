@@ -11,7 +11,7 @@
   let height = $derived(topPad + botPad + Math.max(params.numLines * lineH + (params.numLines - 1) * 15, 60) + 40);
   let spacing = $derived(params.lineLength / (params.numNodes - 1 || 1));
   let scale = $derived((svgWidth - margin * 2) / params.lineLength);
-  let trial = $derived(trialData?.trials?.[0]);
+  let trial = $derived(trialData?.sampleTrial);
 
   function lineY(lineIdx) {
     return topPad + 20 + lineIdx * (lineH + 15);

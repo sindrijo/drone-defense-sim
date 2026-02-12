@@ -3,8 +3,11 @@
 
   let histogram = $derived.by(() => {
     if (!data || data.length === 0) return null;
-    const min = Math.min(...data);
-    const max = Math.max(...data);
+    let min = Infinity, max = -Infinity;
+    for (const v of data) {
+      if (v < min) min = v;
+      if (v > max) max = v;
+    }
     const range = max - min || 1;
     const binWidth = range / bins;
     const counts = new Array(bins).fill(0);

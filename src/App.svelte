@@ -11,15 +11,20 @@
 
 
   let params = $state({ ...DEFAULT_PARAMS });
-  let results = $state(null);
+  let results = $state.raw(null);
   let running = $state(false);
   let progress = $state(0);
 
   async function runSim() {
     running = true;
     progress = 0;
-    results = await runSimulationAsync(params, (p) => { progress = p; });
-    running = false;
+    try {
+      results = await runSimulationAsync(params, (p) => { progress = p; });
+    } catch (e) {
+      console.error('Simulation failed:', e);
+    } finally {
+      running = false;
+    }
   }
 
   onMount(() => {

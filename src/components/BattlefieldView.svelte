@@ -3,18 +3,18 @@
 
   let containerWidth = $state(700);
   let svgWidth = $derived(containerWidth);
-  const lineH = 28;
   const topPad = 30;
   const botPad = 30;
   const margin = 30;
 
-  let height = $derived(topPad + botPad + Math.max(params.numLines * lineH + (params.numLines - 1) * 15, 60) + 40);
   let spacing = $derived(params.lineLength / (params.numNodes - 1 || 1));
   let scale = $derived((svgWidth - margin * 2) / params.lineLength);
+  let lineGap = $derived(params.lineSpacing * scale);
+  let height = $derived(topPad + botPad + Math.max((params.numLines - 1) * lineGap, 0) + 60);
   let trial = $derived(trialData?.sampleTrial);
 
   function lineY(lineIdx) {
-    return topPad + 20 + lineIdx * (lineH + 15);
+    return topPad + 20 + lineIdx * lineGap;
   }
   function staggerOffset(lineIdx) {
     return lineIdx % 2 === 1 ? spacing * 0.5 * scale : 0;

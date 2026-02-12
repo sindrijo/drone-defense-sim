@@ -59,33 +59,7 @@ function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(resolve));
 }
 
-export async function runSimulationAsync(params, onProgress) {
-  onProgress(0);
-  await nextFrame();
-  const result = runSimulation(params);
-  onProgress(1);
-  return result;
-}
-
-export async function runArtificialDelayAsync(params, onProgress) {
-  onProgress(0);
-  let progress = 0;
-  while (progress < 0.9) {
-    const step = 0.05 + Math.random() * 0.15;
-    progress = Math.min(0.9, progress + step);
-    onProgress(progress);
-    await new Promise((r) => setTimeout(r, 100 + Math.random() * 300));
-  }
-  const result = runSimulation(params);
-  onProgress(1);
-  return result;
-}
-
-export function runSimulation(params) {
-  const results = [];
-  const p = { ...params };
-
-  // Wind effects on environment
+function computeEnvironment(p) {
   const windRad = (p.windDirection * Math.PI) / 180;
   const headwindComponent = Math.cos(windRad);
   const crosswindComponent = Math.abs(Math.sin(windRad));
@@ -103,198 +77,207 @@ export function runSimulation(params) {
   const crosswindAccuracyPenalty = 1 - crosswindComponent * p.windSpeed * 0.02;
   const finalDroneSpeed = effectiveDroneSpeed * crosswindDroneSpeedPenalty;
 
-  for (let trial = 0; trial < p.numTrials; trial++) {
-    const allLines = [];
-    const spacing = p.lineLength / (p.numNodes - 1 || 1);
-    for (let line = 0; line < p.numLines; line++) {
-      const nodes = [];
-      const staggerOffset = line % 2 === 1 ? spacing * 0.5 : 0;
-      for (let i = 0; i < p.numNodes; i++) {
-        nodes.push({
-          x: i * spacing + staggerOffset + (Math.random() - 0.5) * spacing * 0.05,
-          lineIdx: line,
-          alive: true,
-          ammo: p.ammoCapacity,
-          kills: 0,
-          roundsFired: 0,
-          engagements: 0,
-          destroyedByDrone: false,
-        });
-      }
-      allLines.push(nodes);
+  return {
+    effectiveAcousticProb,
+    effectiveOpticalProb,
+    effectiveDetectionRange,
+    crosswindAccuracyPenalty,
+    finalDroneSpeed,
+  };
+}
+
+function runSingleTrial(p, env) {
+  const allLines = [];
+  const spacing = p.lineLength / (p.numNodes - 1 || 1);
+  for (let line = 0; line < p.numLines; line++) {
+    const nodes = [];
+    const staggerOffset = line % 2 === 1 ? spacing * 0.5 : 0;
+    for (let i = 0; i < p.numNodes; i++) {
+      nodes.push({
+        x: i * spacing + staggerOffset + (Math.random() - 0.5) * spacing * 0.05,
+        lineIdx: line,
+        alive: true,
+        ammo: p.ammoCapacity,
+        kills: 0,
+        roundsFired: 0,
+        engagements: 0,
+        destroyedByDrone: false,
+      });
+    }
+    allLines.push(nodes);
+  }
+
+  let totalDronesLaunched = 0;
+  let totalDronesKilled = 0;
+  let totalDronesPenetrated = 0;
+  let totalRoundsFired = 0;
+  let totalNodesDestroyed = 0;
+  let totalFalseEngagements = 0;
+  const waveResults = [];
+
+  for (let wave = 0; wave < p.attackWaves; wave++) {
+    const drones = [];
+    for (let d = 0; d < p.numDrones; d++) {
+      const xPos =
+        (p.lineLength - p.attackFrontWidth) / 2 +
+        (p.attackFrontWidth / (p.numDrones - 1 || 1)) * d +
+        (Math.random() - 0.5) * p.droneSpacing;
+      drones.push({
+        x: Math.max(0, Math.min(p.lineLength, xPos)),
+        speed: env.finalDroneSpeed * (0.85 + Math.random() * 0.3),
+        alive: true,
+        killedAtLine: -1,
+        engagedBy: [],
+      });
     }
 
-    let totalDronesLaunched = 0;
-    let totalDronesKilled = 0;
-    let totalDronesPenetrated = 0;
-    let totalRoundsFired = 0;
-    let totalNodesDestroyed = 0;
-    let totalFalseEngagements = 0;
-    const waveResults = [];
+    totalDronesLaunched += drones.length;
+    let waveKills = 0;
+    let waveRounds = 0;
+    let waveNodeLosses = 0;
 
-    for (let wave = 0; wave < p.attackWaves; wave++) {
-      const drones = [];
-      for (let d = 0; d < p.numDrones; d++) {
-        const xPos =
-          (p.lineLength - p.attackFrontWidth) / 2 +
-          (p.attackFrontWidth / (p.numDrones - 1 || 1)) * d +
-          (Math.random() - 0.5) * p.droneSpacing;
-        drones.push({
-          x: Math.max(0, Math.min(p.lineLength, xPos)),
-          speed: finalDroneSpeed * (0.85 + Math.random() * 0.3),
-          alive: true,
-          killedAtLine: -1,
-          engagedBy: [],
-        });
-      }
+    for (const drone of drones) {
+      for (let lineIdx = 0; lineIdx < p.numLines; lineIdx++) {
+        if (!drone.alive) break;
 
-      totalDronesLaunched += drones.length;
-      let waveKills = 0;
-      let waveRounds = 0;
-      let waveNodeLosses = 0;
+        const lineNodes = allLines[lineIdx];
+        const engagingNodeIndices = [];
 
-      for (const drone of drones) {
-        for (let lineIdx = 0; lineIdx < p.numLines; lineIdx++) {
+        for (let ni = 0; ni < lineNodes.length; ni++) {
+          const node = lineNodes[ni];
+          if (!node.alive || node.ammo <= 0) continue;
+
+          const dist = Math.abs(drone.x - node.x);
+          if (dist > env.effectiveDetectionRange) continue;
+
+          if (Math.random() > env.effectiveAcousticProb) continue;
+
+          const totalReactionTime = p.detectionTime + p.trackHandoffTime + p.opticalAcquireTime + p.weaponSlewFireTime;
+          const closestApproach = Math.min(dist, p.nodeEffectiveRange);
+          const timeInRange = (closestApproach * 2) / drone.speed;
+          if (totalReactionTime > timeInRange + 1.5) continue;
+
+          if (Math.random() > env.effectiveOpticalProb) continue;
+          if (Math.random() > p.classificationAccuracy) continue;
+
+          engagingNodeIndices.push(ni);
+        }
+
+        for (const ni of engagingNodeIndices) {
           if (!drone.alive) break;
+          const node = lineNodes[ni];
+          if (!node.alive || node.ammo <= 0) continue;
 
-          const lineNodes = allLines[lineIdx];
-          const engagingNodeIndices = [];
+          const dist = Math.abs(drone.x - node.x);
+          const rangeFactor = Math.max(0.3, 1 - (dist / p.nodeEffectiveRange) * 0.5);
+          const adjustedPHit = p.singleRoundPHit * rangeFactor * p.visibility * env.crosswindAccuracyPenalty;
 
-          for (let ni = 0; ni < lineNodes.length; ni++) {
-            const node = lineNodes[ni];
-            if (!node.alive || node.ammo <= 0) continue;
+          const roundsToFire = Math.min(p.roundsPerBurst, node.ammo);
+          node.ammo -= roundsToFire;
+          node.roundsFired += roundsToFire;
+          node.engagements++;
+          totalRoundsFired += roundsToFire;
+          waveRounds += roundsToFire;
 
-            const dist = Math.abs(drone.x - node.x);
-            if (dist > effectiveDetectionRange) continue;
-
-            if (Math.random() > effectiveAcousticProb) continue;
-
-            const totalReactionTime = p.detectionTime + p.trackHandoffTime + p.opticalAcquireTime + p.weaponSlewFireTime;
-            const closestApproach = Math.min(dist, p.nodeEffectiveRange);
-            const timeInRange = (closestApproach * 2) / drone.speed;
-            if (totalReactionTime > timeInRange + 1.5) continue;
-
-            if (Math.random() > effectiveOpticalProb) continue;
-            if (Math.random() > p.classificationAccuracy) continue;
-
-            engagingNodeIndices.push(ni);
-          }
-
-          for (const ni of engagingNodeIndices) {
+          for (let r = 0; r < roundsToFire; r++) {
             if (!drone.alive) break;
-            const node = lineNodes[ni];
-            if (!node.alive || node.ammo <= 0) continue;
-
-            const dist = Math.abs(drone.x - node.x);
-            const rangeFactor = Math.max(0.3, 1 - (dist / p.nodeEffectiveRange) * 0.5);
-            const adjustedPHit = p.singleRoundPHit * rangeFactor * p.visibility * crosswindAccuracyPenalty;
-
-            const roundsToFire = Math.min(p.roundsPerBurst, node.ammo);
-            node.ammo -= roundsToFire;
-            node.roundsFired += roundsToFire;
-            node.engagements++;
-            totalRoundsFired += roundsToFire;
-            waveRounds += roundsToFire;
-
-            for (let r = 0; r < roundsToFire; r++) {
-              if (!drone.alive) break;
-              if (Math.random() < adjustedPHit) {
-                drone.alive = false;
-                drone.killedAtLine = lineIdx;
-                totalDronesKilled++;
-                waveKills++;
-                node.kills++;
-              }
-            }
-          }
-
-          if (drone.alive) {
-            const nearNodes = lineNodes.filter(
-              (n) => n.alive && Math.abs(drone.x - n.x) < p.nodeEffectiveRange * 0.5
-            );
-            for (const node of nearNodes) {
-              if (Math.random() < p.droneNodeKillProb) {
-                node.alive = false;
-                node.destroyedByDrone = true;
-                totalNodesDestroyed++;
-                waveNodeLosses++;
-                break;
-              }
+            if (Math.random() < adjustedPHit) {
+              drone.alive = false;
+              drone.killedAtLine = lineIdx;
+              totalDronesKilled++;
+              waveKills++;
+              node.kills++;
             }
           }
         }
 
         if (drone.alive) {
-          totalDronesPenetrated++;
-        }
-      }
-
-      let waveFalse = 0;
-      for (const line of allLines) {
-        for (const node of line) {
-          if (!node.alive) continue;
-          if (Math.random() < p.falsePositiveRate * 2) {
-            waveFalse++;
-            const wastedRounds = Math.min(Math.floor(p.roundsPerBurst * 0.5), node.ammo);
-            node.ammo -= wastedRounds;
-            node.roundsFired += wastedRounds;
-            totalRoundsFired += wastedRounds;
-            waveRounds += wastedRounds;
+          const nearNodes = lineNodes.filter(
+            (n) => n.alive && Math.abs(drone.x - n.x) < p.nodeEffectiveRange * 0.5
+          );
+          for (const node of nearNodes) {
+            if (Math.random() < p.droneNodeKillProb) {
+              node.alive = false;
+              node.destroyedByDrone = true;
+              totalNodesDestroyed++;
+              waveNodeLosses++;
+              break;
+            }
           }
         }
       }
-      totalFalseEngagements += waveFalse;
 
-      const aliveNodes = allLines.flat().filter((n) => n.alive).length;
-      const totalNodes = p.numNodes * p.numLines;
-
-      waveResults.push({
-        wave: wave + 1,
-        dronesLaunched: p.numDrones,
-        dronesKilled: waveKills,
-        dronesPenetrated: p.numDrones - waveKills,
-        roundsFired: waveRounds,
-        nodesLost: waveNodeLosses,
-        nodesRemaining: aliveNodes,
-        nodeHealthPct: (aliveNodes / totalNodes) * 100,
-        falseEngagements: waveFalse,
-      });
+      if (drone.alive) {
+        totalDronesPenetrated++;
+      }
     }
 
-    const totalNodes = p.numNodes * p.numLines;
-    const nodesAlive = allLines.flat().filter((n) => n.alive).length;
-    const totalAmmo = totalNodes * p.ammoCapacity;
-    const ammoRemaining = allLines.flat().reduce((s, n) => s + (n.alive ? n.ammo : 0), 0);
+    let waveFalse = 0;
+    for (const line of allLines) {
+      for (const node of line) {
+        if (!node.alive) continue;
+        if (Math.random() < p.falsePositiveRate * 2) {
+          waveFalse++;
+          const wastedRounds = Math.min(Math.floor(p.roundsPerBurst * 0.5), node.ammo);
+          node.ammo -= wastedRounds;
+          node.roundsFired += wastedRounds;
+          totalRoundsFired += wastedRounds;
+          waveRounds += wastedRounds;
+        }
+      }
+    }
+    totalFalseEngagements += waveFalse;
 
-    results.push({
-      totalDronesLaunched,
-      totalDronesKilled,
-      totalDronesPenetrated,
-      killRate: totalDronesKilled / totalDronesLaunched,
-      totalRoundsFired,
-      roundsPerKill: totalDronesKilled > 0 ? totalRoundsFired / totalDronesKilled : Infinity,
-      ammoExpendedPct: ((totalAmmo - ammoRemaining) / totalAmmo) * 100,
-      totalNodesDestroyed,
-      nodeAttritionPct: (totalNodesDestroyed / totalNodes) * 100,
-      nodesAlive,
-      totalFalseEngagements,
-      waveResults,
-      costPerKillAmmo: totalDronesKilled > 0 ? (totalRoundsFired * p.ammoPerRound) / totalDronesKilled : Infinity,
-      exchangeRatio:
-        totalDronesKilled > 0
-          ? (totalDronesKilled * p.droneCostUSD) / (totalRoundsFired * p.ammoPerRound + totalNodesDestroyed * p.nodeCostUSD)
-          : 0,
-      nodeLineStats: allLines.map((line, li) => ({
-        line: li,
-        alive: line.filter((n) => n.alive).length,
-        total: line.length,
-        kills: line.reduce((s, n) => s + n.kills, 0),
-        roundsFired: line.reduce((s, n) => s + n.roundsFired, 0),
-      })),
+    const aliveNodes = allLines.flat().filter((n) => n.alive).length;
+    const totalNodes = p.numNodes * p.numLines;
+
+    waveResults.push({
+      wave: wave + 1,
+      dronesLaunched: p.numDrones,
+      dronesKilled: waveKills,
+      dronesPenetrated: p.numDrones - waveKills,
+      roundsFired: waveRounds,
+      nodesLost: waveNodeLosses,
+      nodesRemaining: aliveNodes,
+      nodeHealthPct: (aliveNodes / totalNodes) * 100,
+      falseEngagements: waveFalse,
     });
   }
 
-  // Aggregation
+  const totalNodes = p.numNodes * p.numLines;
+  const nodesAlive = allLines.flat().filter((n) => n.alive).length;
+  const totalAmmo = totalNodes * p.ammoCapacity;
+  const ammoRemaining = allLines.flat().reduce((s, n) => s + (n.alive ? n.ammo : 0), 0);
+
+  return {
+    totalDronesLaunched,
+    totalDronesKilled,
+    totalDronesPenetrated,
+    killRate: totalDronesKilled / totalDronesLaunched,
+    totalRoundsFired,
+    roundsPerKill: totalDronesKilled > 0 ? totalRoundsFired / totalDronesKilled : Infinity,
+    ammoExpendedPct: ((totalAmmo - ammoRemaining) / totalAmmo) * 100,
+    totalNodesDestroyed,
+    nodeAttritionPct: (totalNodesDestroyed / totalNodes) * 100,
+    nodesAlive,
+    totalFalseEngagements,
+    waveResults,
+    costPerKillAmmo: totalDronesKilled > 0 ? (totalRoundsFired * p.ammoPerRound) / totalDronesKilled : Infinity,
+    exchangeRatio:
+      totalDronesKilled > 0
+        ? (totalDronesKilled * p.droneCostUSD) / (totalRoundsFired * p.ammoPerRound + totalNodesDestroyed * p.nodeCostUSD)
+        : 0,
+    nodeLineStats: allLines.map((line, li) => ({
+      line: li,
+      alive: line.filter((n) => n.alive).length,
+      total: line.length,
+      kills: line.reduce((s, n) => s + n.kills, 0),
+      roundsFired: line.reduce((s, n) => s + n.roundsFired, 0),
+    })),
+  };
+}
+
+function aggregateTrials(results, p, env) {
   const killRates = results.map((r) => r.killRate);
   const roundsPerKill = results.filter((r) => r.roundsPerKill < Infinity).map((r) => r.roundsPerKill);
   const exchangeRatios = results.filter((r) => r.exchangeRatio > 0).map((r) => r.exchangeRatio);
@@ -348,10 +331,61 @@ export function runSimulation(params) {
       costPerKillAmmo: roundsPerKill.length > 0 ? avg(roundsPerKill) * p.ammoPerRound : Infinity,
       zeroLeakTrials: results.filter((r) => r.totalDronesPenetrated === 0).length,
       zeroLeakRate: results.filter((r) => r.totalDronesPenetrated === 0).length / results.length,
-      effectiveDroneSpeed: finalDroneSpeed,
+      effectiveDroneSpeed: env.finalDroneSpeed,
     },
     killRateDistribution: killRates,
     waveAvgs,
     lineAvgs,
   };
+}
+
+export async function runSimulationAsync(params, onProgress) {
+  const p = { ...params };
+  const env = computeEnvironment(p);
+  const results = [];
+  let lastYield = performance.now();
+
+  onProgress(0);
+
+  for (let trial = 0; trial < p.numTrials; trial++) {
+    results.push(runSingleTrial(p, env));
+
+    if (trial % 64 === 0) {
+      const now = performance.now();
+      if (now - lastYield > 16) {
+        onProgress(trial / p.numTrials);
+        await nextFrame();
+        lastYield = performance.now();
+      }
+    }
+  }
+
+  onProgress(1);
+  return aggregateTrials(results, p, env);
+}
+
+export async function runArtificialDelayAsync(params, onProgress) {
+  onProgress(0);
+  let progress = 0;
+  while (progress < 0.9) {
+    const step = 0.05 + Math.random() * 0.15;
+    progress = Math.min(0.9, progress + step);
+    onProgress(progress);
+    await new Promise((r) => setTimeout(r, 100 + Math.random() * 300));
+  }
+  const result = runSimulation(params);
+  onProgress(1);
+  return result;
+}
+
+export function runSimulation(params) {
+  const p = { ...params };
+  const env = computeEnvironment(p);
+  const results = [];
+
+  for (let trial = 0; trial < p.numTrials; trial++) {
+    results.push(runSingleTrial(p, env));
+  }
+
+  return aggregateTrials(results, p, env);
 }

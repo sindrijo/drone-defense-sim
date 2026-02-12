@@ -74,12 +74,13 @@
 <style>
   .tabs {
     display: flex;
-    gap: 5px;
+    flex-direction: column;
+    gap: 3px;
     margin-bottom: 10px;
-    flex-wrap: wrap;
   }
   .tab {
-    padding: 6px 12px;
+    padding: 5px 10px;
+    text-align: left;
     font-size: 10px;
     font-family: var(--mono);
     text-transform: uppercase;

@@ -27,17 +27,6 @@
   });
 </script>
 
-<div class="run-panel">
-  <label class="trials-slider">
-    <span class="trials-label">Trials</span>
-    <input type="range" min={100} max={2000} step={100} bind:value={params.numTrials} />
-    <span class="trials-value">{params.numTrials}</span>
-  </label>
-  <button class="run-btn" onclick={runSim} disabled={running}>
-    {running ? '⟳ Running...' : `▶ Run`}
-  </button>
-</div>
-
 <div class="app">
   <!-- Header -->
   <div class="header">
@@ -67,7 +56,19 @@
 
   <PerLineBreakdown lineAvgs={results?.lineAvgs} numNodes={params.numNodes} />
 
-  <ParamPanel bind:params summary={results?.summary} />
+  <div class="params-row">
+    <ParamPanel bind:params summary={results?.summary} />
+    <div class="run-panel">
+      <label class="trials-slider">
+        <span class="trials-label">Trials</span>
+        <input type="range" min={100} max={2000} step={100} bind:value={params.numTrials} />
+        <span class="trials-value">{params.numTrials}</span>
+      </label>
+      <button class="run-btn" onclick={runSim} disabled={running}>
+        {running ? '⟳ Running...' : `▶ Run`}
+      </button>
+    </div>
+  </div>
 
   <BattlefieldView {params} trialData={results} />
 
@@ -140,40 +141,32 @@
     margin-top: 10px;
   }
 
+  .params-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .params-row > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .run-panel {
-    position: fixed;
-    left: calc(50% + 470px);
-    top: 50%;
-    transform: translateY(-50%);
-    width: 160px;
+    flex: 0 0 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     padding: 14px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 6px;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  @media (max-width: 1200px) {
-    .run-panel {
-      left: auto;
-      top: auto;
-      right: 16px;
-      bottom: 16px;
-      transform: none;
-      width: auto;
-      flex-direction: row;
-      align-items: end;
-    }
+    align-self: start;
   }
 
   .trials-slider {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    width: 100%;
   }
   .trials-label {
     font-size: 10px;
@@ -194,18 +187,6 @@
     font-family: var(--mono);
     font-weight: 600;
     text-align: center;
-  }
-
-  @media (max-width: 1200px) {
-    .trials-slider {
-      flex-direction: row;
-      align-items: center;
-      gap: 6px;
-      width: auto;
-    }
-    .trials-value {
-      min-width: 36px;
-    }
   }
 
   .run-btn {

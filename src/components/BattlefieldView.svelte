@@ -10,11 +10,11 @@
   let spacing = $derived(params.lineLength / (params.numNodes - 1 || 1));
   let scale = $derived((svgWidth - margin * 2) / params.lineLength);
   let lineGap = $derived(params.lineSpacing * scale);
-  let height = $derived(topPad + botPad + Math.max((params.numLines - 1) * lineGap, 0) + 60);
+  let height = $derived(Math.max(topPad + botPad + (params.numLines - 1) * lineGap + 60, 200));
   let trial = $derived(trialData?.sampleTrial);
 
   function lineY(lineIdx) {
-    return topPad + 20 + lineIdx * lineGap;
+    return topPad + 40 + lineIdx * lineGap;
   }
   function staggerOffset(lineIdx) {
     return lineIdx % 2 === 1 ? spacing * 0.5 * scale : 0;

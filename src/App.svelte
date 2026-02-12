@@ -8,7 +8,7 @@
   import PerLineBreakdown from './components/PerLineBreakdown.svelte';
   import ParamPanel from './components/ParamPanel.svelte';
   import EngagementAnalysis from './components/EngagementAnalysis.svelte';
-  import ParamSlider from './components/ParamSlider.svelte';
+
 
   let params = $state({ ...DEFAULT_PARAMS });
   let results = $state(null);
@@ -28,7 +28,11 @@
 </script>
 
 <div class="run-panel">
-  <ParamSlider label="Trials" bind:value={params.numTrials} min={100} max={2000} step={100} />
+  <label class="trials-slider">
+    <span class="trials-label">Trials</span>
+    <input type="range" min={100} max={2000} step={100} bind:value={params.numTrials} />
+    <span class="trials-value">{params.numTrials}</span>
+  </label>
   <button class="run-btn" onclick={runSim} disabled={running}>
     {running ? '⟳ Running...' : `▶ Run`}
   </button>
@@ -162,6 +166,45 @@
       width: auto;
       flex-direction: row;
       align-items: end;
+    }
+  }
+
+  .trials-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+  .trials-label {
+    font-size: 10px;
+    color: #8fa4b8;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .trials-slider input[type='range'] {
+    width: 100%;
+    accent-color: #4a7c4a;
+    height: 4px;
+    cursor: pointer;
+  }
+  .trials-value {
+    font-size: 12px;
+    color: var(--text-value);
+    font-family: var(--mono);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  @media (max-width: 1200px) {
+    .trials-slider {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      width: auto;
+    }
+    .trials-value {
+      min-width: 36px;
     }
   }
 

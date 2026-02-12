@@ -1,12 +1,20 @@
 <script>
   let { label, value = $bindable(), min, max, step, unit = '', description = '' } = $props();
+
+  let displayValue = $derived.by(() => {
+    if (unit === '%') {
+      const pct = value * 100;
+      return pct % 1 !== 0 ? pct.toFixed(1) : pct.toFixed(0);
+    }
+    return typeof value === 'number' && value % 1 !== 0 ? value.toFixed(2) : value;
+  });
 </script>
 
 <label class="slider" title={description || undefined}>
   <span class="label-text">{label}</span>
   <input type="range" {min} {max} {step} bind:value={value} />
   <span class="value">
-    {typeof value === 'number' && value % 1 !== 0 ? value.toFixed(2) : value}
+    {displayValue}
     {#if unit}<span class="unit">{unit}</span>{/if}
   </span>
 </label>

@@ -146,10 +146,6 @@
     gap: 12px;
     margin-bottom: 16px;
   }
-  .params-row > :first-child {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
 
   .run-panel {
     flex: 0 0 140px;

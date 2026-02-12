@@ -14,6 +14,7 @@
   ];
 </script>
 
+<div class="param-panel">
 <div class="tabs">
   {#each tabs as [key, label]}
     <button class="tab" class:active={activeTab === key} onclick={() => (activeTab = key)}>
@@ -70,13 +71,20 @@
     {/if}
   {/if}
 </div>
+</div>
 
 <style>
+  .param-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: 10px;
+  }
   .tabs {
     display: flex;
     flex-direction: column;
     gap: 3px;
-    margin-bottom: 10px;
+    flex-shrink: 0;
   }
   .tab {
     padding: 5px 10px;
@@ -98,11 +106,12 @@
     border-color: rgba(74, 124, 74, 0.4);
   }
   .panel {
+    flex: 1 1 auto;
+    min-width: 0;
     background: var(--bg-surface);
     border-radius: 6px;
     border: 1px solid var(--border-subtle);
     padding: 14px;
-    margin-bottom: 14px;
   }
   .wind-note {
     margin-top: 8px;

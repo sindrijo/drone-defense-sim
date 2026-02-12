@@ -19,7 +19,7 @@
     margin-bottom: 6px;
   }
   .label-text {
-    flex: 0 0 130px;
+    flex: 0 0 160px;
     font-size: 12px;
     color: #8fa4b8;
     font-family: var(--mono);

@@ -1,0 +1,43 @@
+:root {
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --bg-deep: #0a120a;
+  --bg-mid: #0f1a0f;
+  --bg-surface: rgba(10, 18, 10, 0.5);
+  --bg-card: rgba(20, 30, 20, 0.7);
+  --border: rgba(74, 124, 74, 0.3);
+  --border-subtle: rgba(74, 124, 74, 0.15);
+  --border-faint: rgba(74, 124, 74, 0.1);
+  --text: #c8dcc8;
+  --text-muted: #8fa8a0;
+  --text-dim: #5a7a5a;
+  --text-label: #6b8f6b;
+  --text-value: #e8f0e4;
+  --text-heading: #b8d4a8;
+  --accent-green: #4aa44a;
+  --accent-green-bright: #6cd46c;
+  --accent-yellow: #d4c44a;
+  --accent-orange: #d4a44a;
+  --accent-red: #d46c4a;
+  --accent-red-soft: #d4a4a4;
+  --accent-blue: #8fa4b8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(145deg, var(--bg-deep) 0%, var(--bg-mid) 40%, #0a140e 100%);
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  padding: 20px 16px;
+}

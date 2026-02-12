@@ -1,0 +1,70 @@
+<script>
+  let { waveAvgs = [], totalNodes = 0, width = 320 } = $props();
+
+  const h = 130;
+  const pad = { l: 40, r: 20, t: 10, b: 25 };
+  let plotW = $derived(width - pad.l - pad.r);
+  let plotH = h - pad.t - pad.b;
+
+  let n = $derived(waveAvgs.length);
+  let xStep = $derived(plotW / (n - 1 || 1));
+
+  let killRates = $derived(waveAvgs.map((w) => w.avgKillRate));
+  let healthRates = $derived(waveAvgs.map((w) => w.avgNodeHealth / 100));
+
+  function makePath(data) {
+    return data.map((v, i) => `${i === 0 ? 'M' : 'L'}${pad.l + i * xStep},${pad.t + plotH * (1 - v)}`).join(' ');
+  }
+
+  let killPath = $derived(makePath(killRates));
+  let healthPath = $derived(makePath(healthRates));
+
+  const gridLines = [0, 0.25, 0.5, 0.75, 1];
+</script>
+
+{#if waveAvgs && waveAvgs.length >= 2}
+  <div>
+    <div class="label">Wave-over-Wave Degradation</div>
+    <svg {width} height={h} style="display:block">
+      <!-- Grid -->
+      {#each gridLines as v}
+        <line x1={pad.l} y1={pad.t + plotH * (1 - v)} x2={pad.l + plotW} y2={pad.t + plotH * (1 - v)} stroke="rgba(74,124,74,0.15)" stroke-width="1" />
+        <text x={pad.l - 4} y={pad.t + plotH * (1 - v) + 3} font-size="8" fill="#4a6a4a" font-family="var(--mono)" text-anchor="end">{(v * 100).toFixed(0)}%</text>
+      {/each}
+
+      <!-- Kill rate line -->
+      <path d={killPath} fill="none" stroke="#4aa44a" stroke-width="2" />
+      {#each killRates as v, i}
+        <circle cx={pad.l + i * xStep} cy={pad.t + plotH * (1 - v)} r="3" fill="#4aa44a" />
+      {/each}
+
+      <!-- Node health line -->
+      <path d={healthPath} fill="none" stroke="#a4844a" stroke-width="2" stroke-dasharray="4,3" />
+      {#each healthRates as v, i}
+        <circle cx={pad.l + i * xStep} cy={pad.t + plotH * (1 - v)} r="3" fill="#a4844a" />
+      {/each}
+
+      <!-- X labels -->
+      {#each waveAvgs as w, i}
+        <text x={pad.l + i * xStep} y={h - 4} font-size="8" fill="#5a7a5a" font-family="var(--mono)" text-anchor="middle">W{w.wave}</text>
+      {/each}
+
+      <!-- Legend -->
+      <line x1={width - 140} y1="12" x2={width - 125} y2="12" stroke="#4aa44a" stroke-width="2" />
+      <text x={width - 122} y="15" font-size="8" fill="#6b8f6b" font-family="var(--mono)">Kill Rate</text>
+      <line x1={width - 140} y1="24" x2={width - 125} y2="24" stroke="#a4844a" stroke-width="2" stroke-dasharray="4,3" />
+      <text x={width - 122} y="27" font-size="8" fill="#6b8f6b" font-family="var(--mono)">Node Health</text>
+    </svg>
+  </div>
+{/if}
+
+<style>
+  .label {
+    font-size: 10px;
+    color: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--mono);
+    margin-bottom: 6px;
+  }
+</style>

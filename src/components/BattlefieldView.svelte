@@ -1,0 +1,95 @@
+<script>
+  let { params, trialData = null } = $props();
+
+  const svgWidth = 700;
+  const lineH = 28;
+  const topPad = 30;
+  const botPad = 30;
+  const margin = 30;
+
+  let height = $derived(topPad + botPad + Math.max(params.numLines * lineH + (params.numLines - 1) * 15, 60) + 40);
+  let spacing = $derived(params.lineLength / (params.numNodes - 1 || 1));
+  let scale = $derived((svgWidth - margin * 2) / params.lineLength);
+  let trial = $derived(trialData?.trials?.[0]);
+
+  function lineY(lineIdx) {
+    return topPad + 20 + lineIdx * (lineH + 15);
+  }
+  function staggerOffset(lineIdx) {
+    return lineIdx % 2 === 1 ? spacing * 0.5 * scale : 0;
+  }
+</script>
+
+<div class="battlefield">
+  <div class="title">
+    Defense in Depth — {params.numLines} line{params.numLines > 1 ? 's' : ''} × {params.numNodes} nodes
+  </div>
+  <svg width={svgWidth} {height} class="svg">
+    <!-- Drone approach -->
+    <text x={svgWidth / 2} y="14" font-size="8" fill="#8a4a4a" font-family="var(--mono)" text-anchor="middle">← DRONE APPROACH →</text>
+
+    <!-- Defense lines -->
+    {#each Array(params.numLines) as _, lineIdx}
+      {@const y = lineY(lineIdx)}
+      {@const offset = staggerOffset(lineIdx)}
+      {@const lineStats = trial?.nodeLineStats?.[lineIdx]}
+
+      <line x1={margin} y1={y} x2={svgWidth - margin} y2={y} stroke="rgba(74,124,74,0.2)" stroke-width="1" stroke-dasharray="4,4" />
+      <text x="8" y={y + 3} font-size="7" fill="#4a7c4a" font-family="var(--mono)">L{lineIdx + 1}</text>
+
+      {#each Array(params.numNodes) as _, i}
+        {@const x = margin + offset + i * spacing * scale}
+        {#if x <= svgWidth - margin}
+          {@const killed = trial && lineIdx < trial.nodeLineStats.length && i >= trial.nodeLineStats[lineIdx].alive}
+          <circle cx={x} cy={y} r={Math.min(params.nodeEffectiveRange * scale, 30)} fill="rgba(74,124,74,0.04)" stroke="rgba(74,124,74,0.12)" stroke-width="0.5" />
+          <rect x={x - 2.5} y={y - 2.5} width="5" height="5" fill={killed ? '#6a3a3a' : '#4a7c4a'} rx="1" stroke={killed ? '#8a4a4a' : '#3a5c3a'} stroke-width="0.7" />
+        {/if}
+      {/each}
+
+      {#if lineStats}
+        <text x={svgWidth - margin + 6} y={y + 3} font-size="7" fill="#5a8a5a" font-family="var(--mono)">
+          {lineStats.kills}K
+        </text>
+      {/if}
+    {/each}
+
+    <!-- Drone indicators -->
+    {#if trial}
+      {#each Array(Math.min(params.numDrones, 30)) as _, i}
+        {@const xPos = (params.lineLength - params.attackFrontWidth) / 2 + (params.attackFrontWidth / (params.numDrones - 1 || 1)) * i}
+        {@const x = margin + Math.max(0, Math.min(params.lineLength, xPos)) * scale}
+        {@const killed = i < (trial.waveResults[0]?.dronesKilled ?? 0)}
+        {#if killed}
+          <line x1={x - 3} y1={topPad - 2} x2={x + 3} y2={topPad + 4} stroke="#c44" stroke-width="1.2" />
+          <line x1={x + 3} y1={topPad - 2} x2={x - 3} y2={topPad + 4} stroke="#c44" stroke-width="1.2" />
+        {:else}
+          <polygon points="{x},{topPad - 4} {x + 4},{topPad + 2} {x - 4},{topPad + 2}" fill="#d44" stroke="#f66" stroke-width="0.5" />
+        {/if}
+      {/each}
+    {/if}
+
+    <!-- Scale -->
+    <line x1={margin} y1={height - 12} x2={margin + 100 * scale} y2={height - 12} stroke="#4a7c4a" stroke-width="1" />
+    <text x={margin} y={height - 16} font-size="7" fill="#4a7c4a" font-family="var(--mono)">100m</text>
+  </svg>
+</div>
+
+<style>
+  .battlefield {
+    margin-bottom: 16px;
+  }
+  .title {
+    font-size: 10px;
+    color: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--mono);
+    margin-bottom: 6px;
+  }
+  .svg {
+    background: rgba(10, 18, 10, 0.6);
+    border-radius: 6px;
+    border: 1px solid rgba(74, 124, 74, 0.2);
+    display: block;
+  }
+</style>

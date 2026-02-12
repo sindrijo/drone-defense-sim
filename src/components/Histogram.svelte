@@ -46,7 +46,7 @@
 
 <style>
   .label {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-label);
     text-transform: uppercase;
     letter-spacing: 0.1em;

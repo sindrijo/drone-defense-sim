@@ -53,12 +53,12 @@
     border: 1px solid var(--border-subtle);
   }
   .speed {
-    font-size: 11px;
+    font-size: 13px;
     color: #8fb8c8;
     font-family: var(--mono);
   }
   .effect {
-    font-size: 9px;
+    font-size: 11px;
     color: #5a7a7a;
   }
 </style>

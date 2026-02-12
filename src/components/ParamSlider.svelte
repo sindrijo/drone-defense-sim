@@ -20,7 +20,7 @@
   }
   .label-text {
     flex: 0 0 130px;
-    font-size: 10px;
+    font-size: 12px;
     color: #8fa4b8;
     font-family: var(--mono);
     text-transform: uppercase;
@@ -39,7 +39,7 @@
   .value {
     flex: 0 0 60px;
     text-align: right;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-value);
     font-family: var(--mono);
     font-weight: 600;
@@ -47,7 +47,7 @@
   }
   .unit {
     color: #6b7f6b;
-    font-size: 10px;
+    font-size: 12px;
     margin-left: 2px;
   }
 </style>

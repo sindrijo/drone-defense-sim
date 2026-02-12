@@ -89,7 +89,7 @@
   .tab {
     padding: 5px 10px;
     text-align: left;
-    font-size: 10px;
+    font-size: 12px;
     font-family: var(--mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -118,7 +118,7 @@
     padding: 8px 10px;
     background: rgba(20, 30, 30, 0.4);
     border-radius: 4px;
-    font-size: 10px;
+    font-size: 12px;
     color: #7a9a9a;
   }
   .wind-note strong {

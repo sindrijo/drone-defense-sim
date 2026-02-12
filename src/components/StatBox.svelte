@@ -23,7 +23,7 @@
     flex: 1 1 110px;
   }
   .label {
-    font-size: 9px;
+    font-size: 11px;
     color: var(--text-label);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -37,12 +37,12 @@
     line-height: 1;
   }
   .unit {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-label);
     margin-left: 3px;
   }
   .subtext {
-    font-size: 9px;
+    font-size: 11px;
     color: #5a7a5a;
     margin-top: 3px;
   }

@@ -27,7 +27,7 @@
     padding: 12px;
   }
   .title {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-label);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -46,21 +46,21 @@
     border: 1px solid var(--border-faint);
   }
   .line-label {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--accent-blue);
     font-weight: 600;
     margin-bottom: 4px;
   }
   .kills {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-heading);
   }
   .alive {
-    font-size: 10px;
+    font-size: 12px;
     color: #8a9a8a;
   }
   .rounds {
-    font-size: 10px;
+    font-size: 12px;
     color: #7a8a7a;
   }
 </style>

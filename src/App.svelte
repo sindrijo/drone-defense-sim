@@ -116,7 +116,7 @@
     text-transform: uppercase;
   }
   .subtitle {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-dim);
     margin-left: 18px;
   }
@@ -135,7 +135,7 @@
     padding: 12px;
   }
   .chart-hint {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-dim);
     text-align: center;
     margin-top: 10px;
@@ -165,7 +165,7 @@
     gap: 4px;
   }
   .trials-label {
-    font-size: 10px;
+    font-size: 12px;
     color: #8fa4b8;
     font-family: var(--mono);
     text-transform: uppercase;
@@ -178,7 +178,7 @@
     cursor: pointer;
   }
   .trials-value {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-value);
     font-family: var(--mono);
     font-weight: 600;
@@ -187,7 +187,7 @@
 
   .run-btn {
     padding: 9px 18px;
-    font-size: 12px;
+    font-size: 14px;
     font-family: var(--mono);
     font-weight: 700;
     text-transform: uppercase;
@@ -208,7 +208,7 @@
 
   .footer {
     margin-top: 14px;
-    font-size: 9px;
+    font-size: 11px;
     color: #3a5a3a;
     text-align: center;
   }

@@ -48,12 +48,12 @@
     border-radius: 6px;
     border: 1px solid var(--border-subtle);
     padding: 14px;
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.7;
     color: var(--text-muted);
   }
   .title {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-label);
     text-transform: uppercase;
     letter-spacing: 0.1em;

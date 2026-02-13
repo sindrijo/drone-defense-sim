@@ -173,13 +173,13 @@
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 6px;
-    align-self: start;
+    align-self: stretch;
   }
 
   .trials-slider {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
   }
   .trials-label {
     font-size: 12px;
@@ -203,6 +203,7 @@
   }
 
   .run-btn {
+    margin-top: auto;
     position: relative;
     overflow: hidden;
     padding: 9px 18px;

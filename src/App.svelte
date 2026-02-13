@@ -15,6 +15,7 @@
   let running = $state(false);
   let progress = $state(0);
   let abortController = null;
+  let debug = new URLSearchParams(window.location.search).has('debug');
 
   async function runSim() {
     abortController = new AbortController();
@@ -84,10 +85,12 @@
 
   <EngagementAnalysis summary={results?.summary} {params} waveAvgs={results?.waveAvgs} />
 
+  {#if debug}
   <details class="debug-panel">
     <summary class="debug-title">Debug</summary>
     <span class="debug-placeholder">No debug options active</span>
   </details>
+  {/if}
 
   <div class="footer">
     vibecoded with claude

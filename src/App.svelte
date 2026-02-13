@@ -16,6 +16,8 @@
   let progress = $state(0);
   let abortController = null;
   let debug = new URLSearchParams(window.location.search).has('debug');
+  const theme = new URLSearchParams(window.location.search).get('theme');
+  if (theme) document.documentElement.dataset.theme = theme;
 
   async function runSim() {
     abortController = new AbortController();

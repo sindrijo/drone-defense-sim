@@ -1,0 +1,51 @@
+:root[data-theme="contrast"] {
+  /* Darker backgrounds */
+  --bg-deep: #050a05;
+  --bg-mid: #080e08;
+  --bg-surface-rgb: 6, 12, 6;
+  --bg-card-rgb: 12, 20, 12;
+  --bg-gradient-end: #040a06;
+
+  /* Crisper borders */
+  --green-rgb: 64, 115, 64;
+  --border: rgba(var(--green-rgb), 0.4);
+  --border-subtle: rgba(var(--green-rgb), 0.22);
+  --border-faint: rgba(var(--green-rgb), 0.14);
+
+  /* Brighter text for contrast */
+  --text: #dceadc;
+  --text-muted: #a0bab0;
+  --text-dim: #4a6a4a;
+  --text-label: #78a478;
+  --text-value: #f0f8ec;
+  --text-heading: #c8e4b8;
+  --text-footer: #2a4a2a;
+
+  /* Punchier accents */
+  --accent-green: #50b850;
+  --accent-green-bright: #78e078;
+  --green-bright-rgb: 64, 176, 64;
+  --amber-rgb: 224, 172, 64;
+  --accent-orange: #e0a840;
+  --accent-red: #e06040;
+  --red-soft-rgb: 220, 70, 70;
+
+  /* Battlefield */
+  --node-active: #3c7a3c;
+  --node-active-stroke: #2c5c2c;
+  --node-destroyed: #7a2a2a;
+  --node-destroyed-stroke: #a04040;
+  --drone-live: #e03030;
+  --drone-live-stroke: #ff5555;
+  --drone-destroyed: #d03030;
+  --weapon-range-stroke: rgba(224, 108, 64, 0.4);
+
+  /* Charts */
+  --chart-health: #b8944a;
+  --chart-grid-label: #3c6a3c;
+
+  /* Wind */
+  --wind-arrow: #5ca0cc;
+  --wind-speed-text: #98c4d8;
+  --wind-effect-text: #4a7878;
+}

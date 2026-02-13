@@ -16,8 +16,33 @@
   let progress = $state(0);
   let abortController = null;
   let debug = new URLSearchParams(window.location.search).has('debug');
-  const theme = new URLSearchParams(window.location.search).get('theme');
-  if (theme) document.documentElement.dataset.theme = theme;
+
+  const themes = [
+    { id: 'default', label: 'Default' },
+    { id: 'contrast', label: 'Contrast' },
+    { id: 'amber', label: 'Amber' },
+    { id: 'phosphor', label: 'Phosphor' },
+    { id: 'slate', label: 'Slate' },
+  ];
+  const initialTheme = new URLSearchParams(window.location.search).get('theme') || 'default';
+  let currentTheme = $state(initialTheme);
+  if (initialTheme !== 'default') document.documentElement.dataset.theme = initialTheme;
+
+  function setTheme(id) {
+    currentTheme = id;
+    if (id === 'default') {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = id;
+    }
+    const url = new URL(window.location);
+    if (id === 'default') {
+      url.searchParams.delete('theme');
+    } else {
+      url.searchParams.set('theme', id);
+    }
+    history.replaceState(null, '', url);
+  }
 
   async function runSim() {
     abortController = new AbortController();
@@ -90,7 +115,15 @@
   {#if debug}
   <details class="debug-panel">
     <summary class="debug-title">Debug</summary>
-    <span class="debug-placeholder">No debug options active</span>
+    <div class="debug-section">
+      <div class="debug-label">Theme</div>
+      <div class="theme-buttons">
+        {#each themes as t}
+          <button class="theme-btn" class:active={currentTheme === t.id}
+            onclick={() => setTheme(t.id)}>{t.label}</button>
+        {/each}
+      </div>
+    </div>
   </details>
   {/if}
 
@@ -252,11 +285,39 @@
     font-size: 11px;
     color: #8a6a6a;
   }
-  .debug-placeholder {
-    display: block;
-    margin-top: 8px;
-    font-style: italic;
-    color: #6a5a5a;
+  .debug-section {
+    margin-top: 10px;
+  }
+  .debug-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a6a6a;
+    margin-bottom: 6px;
+  }
+  .theme-buttons {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .theme-btn {
+    padding: 3px 10px;
+    font-size: 11px;
+    font-family: var(--mono);
+    background: rgba(60, 40, 40, 0.5);
+    color: #9a7a7a;
+    border: 1px solid rgba(120, 80, 80, 0.25);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .theme-btn:hover {
+    background: rgba(80, 50, 50, 0.6);
+    color: #b89a9a;
+  }
+  .theme-btn.active {
+    background: rgba(120, 70, 70, 0.5);
+    color: #d4a8a8;
+    border-color: rgba(160, 100, 100, 0.5);
   }
 
   .footer {

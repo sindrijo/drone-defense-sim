@@ -90,7 +90,7 @@
   </details>
 
   <div class="footer">
-    v2 · Multi-line defense · Node attrition · Wind direction model · Wave degradation · Parameters notional
+    vibecoded with claude
   </div>
 </div>
 

@@ -53,7 +53,7 @@
   <!-- Charts row -->
   <div class="charts-row">
     <div class="chart-card">
-      <Histogram data={results?.killRateDistribution} width={320} height={100} bins={25} label="Kill Rate Distribution" />
+      <Histogram data={results?.killRateDistribution} height={100} bins={25} label="Kill Rate Distribution" />
     </div>
     <div class="chart-card">
       <WaveDegradationChart waveAvgs={results?.waveAvgs} totalNodes={params.numNodes * params.numLines} />

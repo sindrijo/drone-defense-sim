@@ -1,5 +1,7 @@
 <script>
-  let { data = [], width = 320, height = 100, bins = 20, label = '' } = $props();
+  let { data = [], height = 100, bins = 20, label = '' } = $props();
+
+  let width = $state(320);
 
   let histogram = $derived.by(() => {
     if (!data || data.length === 0) return null;
@@ -23,9 +25,9 @@
 </script>
 
 {#if histogram}
-  <div>
+  <div bind:clientWidth={width}>
     <div class="label">{label}</div>
-    <svg {width} {height} style="display:block">
+    <svg width="100%" {height} style="display:block">
       {#each histogram.counts as count, i}
         {@const barH = histogram.maxCount > 0 ? (count / histogram.maxCount) * (height - 30) : 0}
         <rect

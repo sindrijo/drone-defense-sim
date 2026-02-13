@@ -66,3 +66,7 @@ history/
 - **Graceful degradation**: functional even with 25-50% node casualties
 - **Passive/low signature**: emissions discipline, suppressed weapons
 - **No single point of failure**: distributed intelligence, commodity parts
+
+## Planned Features
+
+- **Story Mode** (`.claude/plans/story-mode.md`): A "making-of" presentation mode activated via `?story` URL param. Full-page overlay that plays back the project's git history commit-by-commit alongside Claude Code conversation transcripts as chat bubbles. Includes a timeline scrubber, commit info cards, and autoplay with speed control. Data is extracted at build time from git log and `.jsonl` session transcripts into a single `src/lib/timeline-data.json`. Not yet implemented.

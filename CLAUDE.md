@@ -20,6 +20,7 @@ bun run preview   # Preview production build
 src/
   main.js                          # Vite entry point
   app.css                          # Global theme (CSS vars, font, reset)
+  themes.css                       # Theme overrides (contrast, amber, phosphor, slate)
   App.svelte                       # Root component (state, layout, sim runner)
   lib/
     simulation.js                  # Pure JS simulation engine (no UI deps)
@@ -47,6 +48,7 @@ history/
 - **Framework**: Svelte 5 + Vite (plain SPA, no SvelteKit)
 - **State**: Svelte 5 runes (`$state`, `$derived`, `$props`, `$bindable`) — all state local to App.svelte
 - **Styling**: Scoped `<style>` blocks + CSS custom properties in `app.css` — no Tailwind or CSS-in-JS
+- **Themes**: `themes.css` overrides CSS custom properties via `:root[data-theme="..."]`. Available themes: `default`, `contrast`, `amber`, `phosphor`, `slate`. Set via `?theme=` URL param or the debug panel switcher (`?debug`). Each theme only overrides tokens that differ from the default `:root`.
 - **Simulation engine**: Pure JS module (`src/lib/simulation.js`) — `runSimulation(params)` runs N Monte Carlo trials, returns statistical aggregates. Zero UI dependencies, testable independently.
 - **Charts**: Hand-built SVG (no charting libraries)
 

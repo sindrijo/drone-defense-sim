@@ -39,10 +39,11 @@
           rx="1"
         />
       {/each}
-      <text x="30" y={height - 4} font-size="8" fill="#5a7a5a" font-family="var(--mono)">
+      <line x1="30" y1={height - 20} x2={30 + bins * barW} y2={height - 20} stroke="rgba(74,124,74,0.3)" stroke-width="1" />
+      <text x="30" y={height - 4} font-size="10" fill="#5a7a5a" font-family="var(--mono)">
         {(histogram.min * 100).toFixed(0)}%
       </text>
-      <text x={30 + bins * barW} y={height - 4} font-size="8" fill="#5a7a5a" font-family="var(--mono)" text-anchor="end">
+      <text x={30 + bins * barW} y={height - 4} font-size="10" fill="#5a7a5a" font-family="var(--mono)" text-anchor="end">
         {(histogram.max * 100).toFixed(0)}%
       </text>
     </svg>

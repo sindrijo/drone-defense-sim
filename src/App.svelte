@@ -53,7 +53,7 @@
   <!-- Charts row -->
   <div class="charts-row">
     <div class="chart-card">
-      <Histogram data={results?.killRateDistribution} height={100} bins={25} label="Kill Rate Distribution" />
+      <Histogram data={results?.killRateDistribution} bins={25} label="Kill Rate Distribution" />
     </div>
     <div class="chart-card">
       <WaveDegradationChart waveAvgs={results?.waveAvgs} totalNodes={params.numNodes * params.numLines} />
@@ -148,6 +148,8 @@
     border-radius: 6px;
     border: 1px solid var(--border-subtle);
     padding: 12px;
+    display: flex;
+    flex-direction: column;
   }
   .chart-hint {
     font-size: 12px;

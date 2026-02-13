@@ -47,12 +47,6 @@
           <rect x={x - 2.5} y={y - 2.5} width="5" height="5" fill={killed ? '#6a3a3a' : '#4a7c4a'} rx="1" stroke={killed ? '#8a4a4a' : '#3a5c3a'} stroke-width="0.7" />
         {/if}
       {/each}
-
-      {#if lineStats}
-        <text x={svgWidth - margin + 6} y={y + 4} font-size="9" fill="#5a8a5a" font-family="var(--mono)">
-          {lineStats.kills}K
-        </text>
-      {/if}
     {/each}
 
     <!-- Drone indicators -->

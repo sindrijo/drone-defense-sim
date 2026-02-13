@@ -43,7 +43,7 @@
   }
   .subtext {
     font-size: 11px;
-    color: #5a7a5a;
+    color: var(--text-dim);
     margin-top: 3px;
   }
 </style>

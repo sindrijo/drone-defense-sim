@@ -186,14 +186,14 @@
   }
   .trials-label {
     font-size: 12px;
-    color: #8fa4b8;
+    color: var(--accent-blue);
     font-family: var(--mono);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
   .trials-slider input[type='range'] {
     width: 100%;
-    accent-color: #4a7c4a;
+    accent-color: var(--node-active);
     height: 4px;
     cursor: pointer;
   }
@@ -215,21 +215,21 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    background: rgba(74, 164, 74, 0.25);
+    background: rgba(var(--green-bright-rgb), 0.25);
     color: var(--text-heading);
-    border: 1px solid rgba(74, 164, 74, 0.4);
+    border: 1px solid rgba(var(--green-bright-rgb), 0.4);
     border-radius: 6px;
     cursor: pointer;
     white-space: nowrap;
   }
   .run-btn.running {
     color: var(--text-heading);
-    border-color: rgba(212, 164, 74, 0.4);
+    border-color: rgba(var(--amber-rgb), 0.4);
     cursor: pointer;
     background:
-      linear-gradient(90deg, rgba(212, 164, 74, 0.45) 0%, rgba(212, 164, 74, 0.45) 100%)
+      linear-gradient(90deg, rgba(var(--amber-rgb), 0.45) 0%, rgba(var(--amber-rgb), 0.45) 100%)
       no-repeat left / calc(var(--progress) * 100%) 100%,
-      rgba(212, 164, 74, 0.15);
+      rgba(var(--amber-rgb), 0.15);
     transition: background-size 0.15s ease-out;
   }
 
@@ -260,7 +260,7 @@
   .footer {
     margin-top: 14px;
     font-size: 11px;
-    color: #3a5a3a;
+    color: var(--text-footer);
     text-align: center;
   }
 </style>

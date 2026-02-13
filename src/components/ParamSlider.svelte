@@ -29,7 +29,7 @@
   .label-text {
     flex: 0 0 160px;
     font-size: 12px;
-    color: #8fa4b8;
+    color: var(--accent-blue);
     font-family: var(--mono);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -40,7 +40,7 @@
   input[type='range'] {
     flex: 1 1 auto;
     min-width: 0;
-    accent-color: #4a7c4a;
+    accent-color: var(--node-active);
     height: 4px;
     cursor: pointer;
   }
@@ -54,7 +54,7 @@
     white-space: nowrap;
   }
   .unit {
-    color: #6b7f6b;
+    color: var(--text-label);
     font-size: 12px;
     margin-left: 2px;
   }

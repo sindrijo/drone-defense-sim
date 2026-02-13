@@ -89,13 +89,13 @@
     opacity: 0.35;
   }
   .reorderable-row.drop-above .row-content {
-    border-left: 2px solid #4a7c4a;
+    border-left: 2px solid var(--node-active);
     padding-left: 4px;
   }
   .grab-handle {
     flex: 0 0 auto;
     cursor: grab;
-    color: #5a7a5a;
+    color: var(--text-dim);
     font-size: 14px;
     line-height: 1;
     user-select: none;

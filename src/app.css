@@ -1,18 +1,36 @@
 :root {
   --mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* RGB bases for alpha composition */
+  --bg-surface-rgb: 10, 18, 10;
+  --bg-card-rgb: 20, 30, 20;
+  --green-rgb: 74, 124, 74;
+  --green-bright-rgb: 74, 164, 74;
+  --amber-rgb: 212, 164, 74;
+  --red-soft-rgb: 200, 80, 80;
+
+  /* Backgrounds */
   --bg-deep: #0a120a;
   --bg-mid: #0f1a0f;
-  --bg-surface: rgba(10, 18, 10, 0.5);
-  --bg-card: rgba(20, 30, 20, 0.7);
-  --border: rgba(74, 124, 74, 0.3);
-  --border-subtle: rgba(74, 124, 74, 0.15);
-  --border-faint: rgba(74, 124, 74, 0.1);
+  --bg-surface: rgba(var(--bg-surface-rgb), 0.5);
+  --bg-card: rgba(var(--bg-card-rgb), 0.7);
+  --bg-gradient-end: #0a140e;
+
+  /* Borders */
+  --border: rgba(var(--green-rgb), 0.3);
+  --border-subtle: rgba(var(--green-rgb), 0.15);
+  --border-faint: rgba(var(--green-rgb), 0.1);
+
+  /* Text */
   --text: #c8dcc8;
   --text-muted: #8fa8a0;
   --text-dim: #5a7a5a;
   --text-label: #6b8f6b;
   --text-value: #e8f0e4;
   --text-heading: #b8d4a8;
+  --text-footer: #3a5a3a;
+
+  /* Accents */
   --accent-green: #4aa44a;
   --accent-green-bright: #6cd46c;
   --accent-yellow: #d4c44a;
@@ -20,6 +38,25 @@
   --accent-red: #d46c4a;
   --accent-red-soft: #d4a4a4;
   --accent-blue: #8fa4b8;
+
+  /* Battlefield */
+  --node-active: #4a7c4a;
+  --node-active-stroke: #3a5c3a;
+  --node-destroyed: #6a3a3a;
+  --node-destroyed-stroke: #8a4a4a;
+  --drone-live: #d44;
+  --drone-live-stroke: #f66;
+  --drone-destroyed: #c44;
+  --weapon-range-stroke: rgba(212, 108, 74, 0.35);
+
+  /* Charts */
+  --chart-health: #a4844a;
+  --chart-grid-label: #4a6a4a;
+
+  /* Wind */
+  --wind-arrow: #6ca4c4;
+  --wind-speed-text: #8fb8c8;
+  --wind-effect-text: #5a7a7a;
 }
 
 *,
@@ -31,7 +68,7 @@
 }
 
 body {
-  background: linear-gradient(145deg, var(--bg-deep) 0%, var(--bg-mid) 40%, #0a140e 100%);
+  background: linear-gradient(145deg, var(--bg-deep) 0%, var(--bg-mid) 40%, var(--bg-gradient-end) 100%);
   min-height: 100vh;
   color: var(--text);
   font-family: var(--mono);

@@ -29,32 +29,32 @@
     <svg width="100%" height={h} style="display:block">
       <!-- Grid -->
       {#each gridLines as v}
-        <line x1={pad.l} y1={pad.t + plotH * (1 - v)} x2={pad.l + plotW} y2={pad.t + plotH * (1 - v)} stroke="rgba(74,124,74,0.15)" stroke-width="1" />
-        <text x={pad.l - 10} y={pad.t + plotH * (1 - v) + 3} font-size="8" fill="#4a6a4a" font-family="var(--mono)" text-anchor="end">{(v * 100).toFixed(0)}%</text>
+        <line x1={pad.l} y1={pad.t + plotH * (1 - v)} x2={pad.l + plotW} y2={pad.t + plotH * (1 - v)} stroke="rgba(var(--green-rgb), 0.15)" stroke-width="1" />
+        <text x={pad.l - 10} y={pad.t + plotH * (1 - v) + 3} font-size="8" fill="var(--chart-grid-label)" font-family="var(--mono)" text-anchor="end">{(v * 100).toFixed(0)}%</text>
       {/each}
 
       <!-- Kill rate line -->
-      <path d={killPath} fill="none" stroke="#4aa44a" stroke-width="2" />
+      <path d={killPath} fill="none" stroke="var(--accent-green)" stroke-width="2" />
       {#each killRates as v, i}
-        <circle cx={pad.l + i * xStep} cy={pad.t + plotH * (1 - v)} r="3" fill="#4aa44a" />
+        <circle cx={pad.l + i * xStep} cy={pad.t + plotH * (1 - v)} r="3" fill="var(--accent-green)" />
       {/each}
 
       <!-- Node health line -->
-      <path d={healthPath} fill="none" stroke="#a4844a" stroke-width="2" stroke-dasharray="4,3" />
+      <path d={healthPath} fill="none" stroke="var(--chart-health)" stroke-width="2" stroke-dasharray="4,3" />
       {#each healthRates as v, i}
-        <circle cx={pad.l + i * xStep} cy={pad.t + plotH * (1 - v)} r="3" fill="#a4844a" />
+        <circle cx={pad.l + i * xStep} cy={pad.t + plotH * (1 - v)} r="3" fill="var(--chart-health)" />
       {/each}
 
       <!-- X labels -->
       {#each waveAvgs as w, i}
-        <text x={pad.l + i * xStep} y={h - 4} font-size="8" fill="#5a7a5a" font-family="var(--mono)" text-anchor="middle">W{w.wave}</text>
+        <text x={pad.l + i * xStep} y={h - 4} font-size="8" fill="var(--text-dim)" font-family="var(--mono)" text-anchor="middle">W{w.wave}</text>
       {/each}
 
       <!-- Legend (right margin) -->
-      <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 - 6} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 - 6} stroke="#4aa44a" stroke-width="2" />
-      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 - 3} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Kill Rate<title>Percentage of drones destroyed in each wave</title></text>
-      <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 + 8} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 + 8} stroke="#a4844a" stroke-width="2" stroke-dasharray="4,3" />
-      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 + 11} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Node Health<title>Percentage of defense nodes still operational after each wave</title></text>
+      <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 - 6} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 - 6} stroke="var(--accent-green)" stroke-width="2" />
+      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 - 3} font-size="8" fill="var(--text-label)" font-family="var(--mono)">Kill Rate<title>Percentage of drones destroyed in each wave</title></text>
+      <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 + 8} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 + 8} stroke="var(--chart-health)" stroke-width="2" stroke-dasharray="4,3" />
+      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 + 11} font-size="8" fill="var(--text-label)" font-family="var(--mono)">Node Health<title>Percentage of defense nodes still operational after each wave</title></text>
     </svg>
   </div>
 {/if}

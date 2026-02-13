@@ -145,16 +145,16 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     background: transparent;
-    color: #5a7a5a;
+    color: var(--text-dim);
     border: 1px solid transparent;
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.15s;
   }
   .tab.active {
-    background: rgba(74, 124, 74, 0.3);
+    background: rgba(var(--green-rgb), 0.3);
     color: var(--text-heading);
-    border-color: rgba(74, 124, 74, 0.4);
+    border-color: rgba(var(--green-rgb), 0.4);
   }
   .panel {
     flex: 1 1 auto;
@@ -167,12 +167,12 @@
   .wind-note {
     margin-top: 8px;
     padding: 8px 10px;
-    background: rgba(20, 30, 30, 0.4);
+    background: rgba(var(--bg-card-rgb), 0.4);
     border-radius: 4px;
     font-size: 12px;
-    color: #7a9a9a;
+    color: var(--text-muted);
   }
   .wind-note strong {
-    color: #b8d4c8;
+    color: var(--text-heading);
   }
 </style>

@@ -40,7 +40,7 @@
   }
   .card {
     flex: 1 1 100px;
-    background: rgba(20, 30, 20, 0.5);
+    background: rgba(var(--bg-card-rgb), 0.5);
     border-radius: 4px;
     padding: 8px 10px;
     border: 1px solid var(--border-faint);
@@ -57,10 +57,10 @@
   }
   .alive {
     font-size: 12px;
-    color: #8a9a8a;
+    color: var(--text-muted);
   }
   .rounds {
     font-size: 12px;
-    color: #7a8a7a;
+    color: var(--text-dim);
   }
 </style>

@@ -51,7 +51,7 @@
       <!-- Y-axis label -->
       <text
         x="12" y={padTop + chartH / 2}
-        font-size="10" fill="#5a7a5a" font-family="var(--mono)"
+        font-size="10" fill="var(--text-dim)" font-family="var(--mono)"
         text-anchor="middle"
         transform="rotate(-90, 12, {padTop + chartH / 2})"
       >Trials<title>Number of simulation trials in each bin</title></text>
@@ -59,8 +59,8 @@
       <!-- Y-axis ticks and grid lines -->
       {#each ticks as tick}
         {@const y = padTop + chartH - (tick / tickMax) * chartH}
-        <line x1={padLeft} y1={y} x2={padLeft + bins * barW} y2={y} stroke="rgba(74,124,74,0.15)" stroke-width="1" />
-        <text x={padLeft - 4} y={y + 3} font-size="10" fill="#5a7a5a" font-family="var(--mono)" text-anchor="end">
+        <line x1={padLeft} y1={y} x2={padLeft + bins * barW} y2={y} stroke="rgba(var(--green-rgb), 0.15)" stroke-width="1" />
+        <text x={padLeft - 4} y={y + 3} font-size="10" fill="var(--text-dim)" font-family="var(--mono)" text-anchor="end">
           {tick}
         </text>
       {/each}
@@ -73,17 +73,17 @@
           y={padTop + chartH - barH}
           width={Math.max(barW - 1, 1)}
           height={barH}
-          fill="rgba(74,164,74,{0.4 + (count / histogram.maxCount) * 0.6})"
+          fill="rgba(var(--green-bright-rgb),{0.4 + (count / histogram.maxCount) * 0.6})"
           rx="1"
         />
       {/each}
 
       <!-- X-axis baseline -->
-      <line x1={padLeft} y1={padTop + chartH} x2={padLeft + bins * barW} y2={padTop + chartH} stroke="rgba(74,124,74,0.3)" stroke-width="1" />
-      <text x={padLeft} y={height - 4} font-size="10" fill="#5a7a5a" font-family="var(--mono)">
+      <line x1={padLeft} y1={padTop + chartH} x2={padLeft + bins * barW} y2={padTop + chartH} stroke="rgba(var(--green-rgb), 0.3)" stroke-width="1" />
+      <text x={padLeft} y={height - 4} font-size="10" fill="var(--text-dim)" font-family="var(--mono)">
         {(histogram.min * 100).toFixed(0)}%
       </text>
-      <text x={padLeft + bins * barW} y={height - 4} font-size="10" fill="#5a7a5a" font-family="var(--mono)" text-anchor="end">
+      <text x={padLeft + bins * barW} y={height - 4} font-size="10" fill="var(--text-dim)" font-family="var(--mono)" text-anchor="end">
         {(histogram.max * 100).toFixed(0)}%
       </text>
     </svg>

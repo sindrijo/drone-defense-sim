@@ -25,7 +25,7 @@
 
 {#if waveAvgs && waveAvgs.length >= 2}
   <div bind:clientWidth={width}>
-    <div class="label">Wave-over-Wave Degradation</div>
+    <div class="label" title="How kill rate and node survival change across successive attack waves">Wave-over-Wave Degradation</div>
     <svg width="100%" height={h} style="display:block">
       <!-- Grid -->
       {#each gridLines as v}
@@ -52,9 +52,9 @@
 
       <!-- Legend (right margin) -->
       <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 - 6} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 - 6} stroke="#4aa44a" stroke-width="2" />
-      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 - 3} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Kill Rate</text>
+      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 - 3} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Kill Rate<title>Percentage of drones destroyed in each wave</title></text>
       <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 + 8} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 + 8} stroke="#a4844a" stroke-width="2" stroke-dasharray="4,3" />
-      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 + 11} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Node Health</text>
+      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 + 11} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Node Health<title>Percentage of defense nodes still operational after each wave</title></text>
     </svg>
   </div>
 {/if}

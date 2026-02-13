@@ -44,7 +44,7 @@
       <h1>Drone Defense Line Simulator v2</h1>
     </div>
     <div class="subtitle">
-      Monte Carlo · Defense in depth · Node attrition · Wind dynamics · Multi-wave degradation
+      <span title="Runs thousands of randomized trials to estimate statistical outcomes">Monte Carlo</span> · <span title="Multiple layered defense lines that drones must pass through sequentially">Defense in depth</span> · <span title="Defense nodes can be destroyed by drones, degrading capability over time">Node attrition</span> · <span title="Wind speed and direction affect drone approach speed and detection">Wind dynamics</span> · <span title="Successive attack waves face a weakened defense as nodes are lost">Multi-wave degradation</span>
     </div>
   </div>
 

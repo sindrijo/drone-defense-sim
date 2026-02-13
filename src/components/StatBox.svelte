@@ -1,8 +1,8 @@
 <script>
-  let { label, value, unit = '', color = 'var(--text-heading)', subtext = '' } = $props();
+  let { label, value, unit = '', color = 'var(--text-heading)', subtext = '', tooltip = '' } = $props();
 </script>
 
-<div class="stat-box">
+<div class="stat-box" title={tooltip || null}>
   <div class="label">{label}</div>
   <div class="value" style:color={color}>
     {value}

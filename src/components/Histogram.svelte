@@ -45,7 +45,7 @@
 
 {#if histogram}
   <div class="wrapper" bind:clientWidth={width}>
-    <div class="label">{label}</div>
+    <div class="label" title="Distribution of kill rates across all simulation trials">{label}</div>
     <div class="svg-wrap" bind:clientHeight={height}>
     <svg width="100%" height="100%" style="display:block">
       <!-- Y-axis label -->
@@ -54,7 +54,7 @@
         font-size="10" fill="#5a7a5a" font-family="var(--mono)"
         text-anchor="middle"
         transform="rotate(-90, 12, {padTop + chartH / 2})"
-      >Trials</text>
+      >Trials<title>Number of simulation trials in each bin</title></text>
 
       <!-- Y-axis ticks and grid lines -->
       {#each ticks as tick}

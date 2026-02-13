@@ -9,9 +9,9 @@
       {#each lineAvgs as l}
         <div class="card">
           <div class="line-label">Line {l.line}</div>
-          <div class="kills">{l.avgKills.toFixed(1)} kills</div>
-          <div class="alive">{l.avgAlive.toFixed(1)}/{numNodes} alive</div>
-          <div class="rounds">{l.avgRoundsFired.toFixed(0)} rds</div>
+          <div class="kills" title="Average drones killed by this defense line per trial">{l.avgKills.toFixed(1)} kills</div>
+          <div class="alive" title="Average nodes still operational after all waves">{l.avgAlive.toFixed(1)}/{numNodes} alive</div>
+          <div class="rounds" title="Average rounds of ammunition fired by this line">{l.avgRoundsFired.toFixed(0)} rds</div>
         </div>
       {/each}
     </div>

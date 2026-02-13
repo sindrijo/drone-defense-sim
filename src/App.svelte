@@ -56,7 +56,7 @@
       <Histogram data={results?.killRateDistribution} width={320} height={100} bins={25} label="Kill Rate Distribution" />
     </div>
     <div class="chart-card">
-      <WaveDegradationChart waveAvgs={results?.waveAvgs} totalNodes={params.numNodes * params.numLines} width={320} />
+      <WaveDegradationChart waveAvgs={results?.waveAvgs} totalNodes={params.numNodes * params.numLines} />
       {#if results?.waveAvgs && results.waveAvgs.length < 2}
         <div class="chart-hint">Set attack waves ≥ 2 to see degradation over time</div>
       {/if}

@@ -1,8 +1,9 @@
 <script>
-  let { waveAvgs = [], totalNodes = 0, width = 320 } = $props();
+  let { waveAvgs = [], totalNodes = 0 } = $props();
 
+  let width = $state(320);
   const h = 130;
-  const pad = { l: 40, r: 20, t: 10, b: 25 };
+  const pad = { l: 52, r: 100, t: 10, b: 25 };
   let plotW = $derived(width - pad.l - pad.r);
   let plotH = h - pad.t - pad.b;
 
@@ -23,13 +24,13 @@
 </script>
 
 {#if waveAvgs && waveAvgs.length >= 2}
-  <div>
+  <div bind:clientWidth={width}>
     <div class="label">Wave-over-Wave Degradation</div>
-    <svg {width} height={h} style="display:block">
+    <svg width="100%" height={h} style="display:block">
       <!-- Grid -->
       {#each gridLines as v}
         <line x1={pad.l} y1={pad.t + plotH * (1 - v)} x2={pad.l + plotW} y2={pad.t + plotH * (1 - v)} stroke="rgba(74,124,74,0.15)" stroke-width="1" />
-        <text x={pad.l - 4} y={pad.t + plotH * (1 - v) + 3} font-size="8" fill="#4a6a4a" font-family="var(--mono)" text-anchor="end">{(v * 100).toFixed(0)}%</text>
+        <text x={pad.l - 10} y={pad.t + plotH * (1 - v) + 3} font-size="8" fill="#4a6a4a" font-family="var(--mono)" text-anchor="end">{(v * 100).toFixed(0)}%</text>
       {/each}
 
       <!-- Kill rate line -->
@@ -49,11 +50,11 @@
         <text x={pad.l + i * xStep} y={h - 4} font-size="8" fill="#5a7a5a" font-family="var(--mono)" text-anchor="middle">W{w.wave}</text>
       {/each}
 
-      <!-- Legend -->
-      <line x1={width - 140} y1="12" x2={width - 125} y2="12" stroke="#4aa44a" stroke-width="2" />
-      <text x={width - 122} y="15" font-size="8" fill="#6b8f6b" font-family="var(--mono)">Kill Rate</text>
-      <line x1={width - 140} y1="24" x2={width - 125} y2="24" stroke="#a4844a" stroke-width="2" stroke-dasharray="4,3" />
-      <text x={width - 122} y="27" font-size="8" fill="#6b8f6b" font-family="var(--mono)">Node Health</text>
+      <!-- Legend (right margin) -->
+      <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 - 6} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 - 6} stroke="#4aa44a" stroke-width="2" />
+      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 - 3} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Kill Rate</text>
+      <line x1={pad.l + plotW + 14} y1={pad.t + plotH / 2 + 8} x2={pad.l + plotW + 29} y2={pad.t + plotH / 2 + 8} stroke="#a4844a" stroke-width="2" stroke-dasharray="4,3" />
+      <text x={pad.l + plotW + 33} y={pad.t + plotH / 2 + 11} font-size="8" fill="#6b8f6b" font-family="var(--mono)">Node Health</text>
     </svg>
   </div>
 {/if}
